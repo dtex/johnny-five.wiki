@@ -61,7 +61,7 @@ new five.GPS({
 });
 ```
 
-![imu-mpu6050.png](https://raw.githubusercontent.com/rwaldron/johnny-five/master/docs/breadboard/gps.png)
+![gps.png](https://raw.githubusercontent.com/rwaldron/johnny-five/master/docs/breadboard/gps.png)
 
 ## Usage
 
