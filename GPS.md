@@ -1,6 +1,6 @@
 The `GPS` class constructs objects that represent a single GPS (Global Positioning System) receiver attached to the physical board. The receiver can be used to find current latitude, longitude, altitude, course and ground speed. GPS receivers get their signals from an array of 32 satellites orbiting the Earth at an altitude of 12,600 miles. In other words, you can use Johnny-Five to talk to things in outer space (Is that cool or what?)
 
-Supported chipsets:
+Supported chipsets, modules and breakouts:
 
 - [MediaTek MT3339](http://www.mediatek.com/en/products/connectivity/gps/mt3339)
   - [66-Channel LS20031 GPS Receiver Module](https://www.pololu.com/product/2138)
@@ -21,7 +21,7 @@ This list will continue to be updated as more component support is implemented a
 
 | Property | Type   | Value/Description                              | Default   | Required |
 |----------|--------|------------------------------------------------|-----------|----------|
-| port | string | The microcontroller's serial port to use. See more below | "SW_SERIAL0" or io.SERIAL_PORT_IDs[0] | no |
+| port | string | The microcontroller's serial port to use. See more below | io.SERIAL_PORT_IDs.DEFAULT | no |
 | pins | array | { tx: ?, rx: ?[, onOff: ?]} | none | no |
 | breakout | string | The breakout or shield being used | none | no |
 | receiver | string | The receiver module being used | none | no |
@@ -34,9 +34,12 @@ This list will continue to be updated as more component support is implemented a
 
 | Property Name | Description | Read Only |
 |---------------| ----------- | ----------|
-| pos | Current position {lat, lng, alt} | Yes |
+| latitude | Current latitude | Yes |
+| longitude | Current longitude | Yes |
+| altitude | Current altitude | Yes |
 | sat | Satellite operation details {pdop, hdop, vdop} | Yes |
-| nav | Heading details {course, speed} | Yes |
+| course | Current course | Yes |
+| speed | Current ground speed | Yes |
 | time | Time of last fix | Yes |
 
 ## Component Initialization
@@ -73,8 +76,8 @@ board.on("ready", function() {
   });
 
   // If lat, long, course or speed change log it
-  gps.on("change", function(data) {
-    console.log(data);
+  gps.on("change", function() {
+    console.log(this.longitude, this.latitude);
   });
 
 });
@@ -89,15 +92,6 @@ board.on("ready", function() {
 
   // Warm reboot
   gps.sendCommand("$PMTK103");
-  ```
-
-- **frequency(frequency)** Set the update frequency.
-
-  ``` js
-  var gps = new five.GPS([10,11]);
-
-  // Tell GPS to update every 2 seconds
-  gps.frequency(2000);
   ```
 
 - **restart(coldRestart)** Reboot the receiver. If coldRestart is true, all cached positioning data is flushed. If you do this, it could take up to 60 seconds to get a new fix.
