@@ -26,9 +26,9 @@ This list will continue to be updated as more component support is implemented a
 | breakout | string | The breakout or shield being used | none | no |
 | receiver | string | The receiver module being used | none | no |
 | chip | string | The chipset being used on the receiver module | none | no |
-| precision | integer | The number of significant digits in position values | 6 | no |
+| fixed | integer | The number of digits after the decimal | 6 | no |
 | baud | integer | The baud rate for communication over serial | 9600 | no |
-| freq | integer | The frequency of updates in milliseconds | 1000 | no |
+| frequency | integer | The frequency of updates in hz (per second) | 1 | no |
 
 ## Shape
 
