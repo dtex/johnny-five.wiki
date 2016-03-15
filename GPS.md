@@ -123,6 +123,8 @@ GPS is the first class in Johnny-Five to leverage firmata's new support for seri
 
 The Arduino Uno has a single UART. Assuming your Arduino is connected to a computer via USB, that UART is already in use. By default the GPS class will try and use software serial to connect but please note that software serial does not work reliably above 57600bps. Other boards such as the Arduino Mega have multiple UART's so hardware serial is the better option on those boards.
 
+Arduino boards that use the SAM and SAMD architectures (i.e. the Due and Zero) do not support Software Serial at all.
+
 <!--remove-start-->
 
 ## Examples
